@@ -21,11 +21,7 @@
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Cairo", sans-serif;
@@ -35,9 +31,7 @@
       line-height: 1.5;
     }
 
-    .ad-banner {
-      display: none;
-    }
+    .ad-banner { display: none; }
 
     .container {
       max-width: 1040px;
@@ -45,10 +39,7 @@
       padding: 28px 18px 60px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    header { text-align: center; margin-bottom: 24px; }
 
     .badge {
       display: inline-block;
@@ -68,11 +59,7 @@
       margin-bottom: 6px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .subtitle { color: var(--muted); font-weight: 700; font-size: 1rem; }
 
     .top-bar {
       display: flex;
@@ -83,15 +70,8 @@
       min-height: 44px;
     }
 
-    .breadcrumb {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .breadcrumb span {
-      color: var(--primary);
-    }
+    .breadcrumb { font-weight: 800; font-size: 0.95rem; color: var(--muted); }
+    .breadcrumb span { color: var(--primary); }
 
     .btn-back {
       background: var(--surface);
@@ -112,10 +92,7 @@
       background: var(--primary-soft);
     }
 
-    .btn-back:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn-back:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .step-heading {
       text-align: center;
@@ -175,6 +152,64 @@
       color: var(--text);
     }
 
+    /* تنسيق بطاقات الدروس */
+    .lessons-list {
+      display: grid;
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-info h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .lesson-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-action {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-free {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-free:hover { background: var(--primary-dark); }
+
+    .btn-paid {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-paid:hover { background: #15803d; }
+
     .empty-box {
       max-width: 640px;
       margin: 16px auto 0;
@@ -197,17 +232,8 @@
       margin-bottom: 12px;
     }
 
-    .empty-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin-bottom: 8px;
-    }
-
-    .empty-desc {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .empty-title { font-size: 1.35rem; font-weight: 900; margin-bottom: 8px; }
+    .empty-desc { color: var(--muted); font-weight: 700; font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -230,6 +256,31 @@
 
   <script>
     (function () {
+      // 1. ضع رقم الواتساب الخاص بك هنا (مع رمز الدولة 968 بدون أصفار أو +)
+      const WHATSAPP_NUMBER = "96890000000";
+
+      // 2. أضف ملخصاتك هنا (كل ملخص بين قوسين { ... } وتفصل بينها بفاصلة)
+      const LESSONS = [
+        {
+          gradeId: 10,                 // رقم الصف (من 1 إلى 12)
+          semesterId: "sem-1",         // "sem-1" للفصل الأول ، أو "sem-2" للفصل الثاني
+          subject: "الكيمياء",         // اسم المادة مطابق تماماً للقائمة
+          title: "الدرس الأول: الجدول الدوري", // عنوان الملخص
+          price: "مجاني",              // اكتب "مجاني" أو السعر مثل "0.500 ر.ع"
+          isFree: true,                // true للمجاني (يفتح PDF)، false للمدفوع (يفتح واتساب)
+          fileUrl: "lesson1.pdf"       // اسم ملف الـ PDF الذي رفعته في GitHub
+        },
+        {
+          gradeId: 10,
+          semesterId: "sem-1",
+          subject: "الكيمياء",
+          title: "الدرس الثاني: الروابط الكيميائية",
+          price: "0.500 ر.ع",
+          isFree: false,
+          fileUrl: ""                  // اتركه فارغاً للمدفوع لحمايته
+        }
+      ];
+
       const GRADES = [
         { id: 1, num: "1", label: "الصف الأول" },
         { id: 2, num: "2", label: "الصف الثاني" },
@@ -273,13 +324,7 @@
         ];
       }
 
-      const state = {
-        step: "grade",
-        grade: null,
-        semester: null,
-        subject: null
-      };
-
+      const state = { step: "grade", grade: null, semester: null, subject: null };
       const appEl = document.getElementById("app");
       const backBtn = document.getElementById("backBtn");
       const breadcrumbEl = document.getElementById("breadcrumb");
@@ -291,13 +336,9 @@
         if (state.semester) parts.push(state.semester.label);
         if (state.subject) parts.push(state.subject);
 
-        if (parts.length === 0) {
-          breadcrumbEl.innerHTML = "<span>اختيار الصف</span>";
-        } else {
-          breadcrumbEl.innerHTML = parts
-            .map((p, i) => (i === parts.length - 1 ? "<span>" + p + "</span>" : p))
-            .join(" / ");
-        }
+        breadcrumbEl.innerHTML = parts.length === 0
+          ? "<span>اختيار الصف</span>"
+          : parts.map((p, i) => (i === parts.length - 1 ? "<span>" + p + "</span>" : p)).join(" / ");
       }
 
       function render() {
@@ -307,75 +348,54 @@
           appEl.innerHTML =
             '<h2 class="step-heading">اختر الصف الدراسي</h2>' +
             '<div class="squares-grid">' +
-            GRADES.map(
-              (g) =>
-                '<button class="square-card" type="button" data-grade-id="' +
-                g.id +
-                '">' +
-                '<div class="card-num">' +
-                g.num +
-                "</div>" +
-                '<div class="card-label">' +
-                g.label +
-                "</div>" +
-                "</button>"
+            GRADES.map((g) =>
+              '<button class="square-card" type="button" data-grade-id="' + g.id + '">' +
+              '<div class="card-num">' + g.num + '</div>' +
+              '<div class="card-label">' + g.label + '</div>' +
+              '</button>'
             ).join("") +
-            "</div>";
+            '</div>';
 
           appEl.querySelectorAll("[data-grade-id]").forEach((btn) => {
             btn.addEventListener("click", () => {
               const id = Number(btn.getAttribute("data-grade-id"));
               state.grade = GRADES.find((g) => g.id === id) || null;
-              state.semester = null;
-              state.subject = null;
               state.step = "semester";
               render();
             });
           });
+
         } else if (state.step === "semester") {
           appEl.innerHTML =
             '<h2 class="step-heading">اختر الفصل الدراسي</h2>' +
             '<div class="squares-grid two-cols">' +
-            SEMESTERS.map(
-              (s) =>
-                '<button class="square-card" type="button" data-sem-id="' +
-                s.id +
-                '">' +
-                '<div class="card-label">' +
-                s.label +
-                "</div>" +
-                "</button>"
+            SEMESTERS.map((s) =>
+              '<button class="square-card" type="button" data-sem-id="' + s.id + '">' +
+              '<div class="card-label">' + s.label + '</div>' +
+              '</button>'
             ).join("") +
-            "</div>";
+            '</div>';
 
           appEl.querySelectorAll("[data-sem-id]").forEach((btn) => {
             btn.addEventListener("click", () => {
               const id = btn.getAttribute("data-sem-id");
               state.semester = SEMESTERS.find((s) => s.id === id) || null;
-              state.subject = null;
               state.step = "subject";
               render();
             });
           });
+
         } else if (state.step === "subject") {
           const currentSubjects = getSubjectsForGrade(state.grade ? state.grade.id : 1);
-
           appEl.innerHTML =
             '<h2 class="step-heading">اختر المادة الدراسية</h2>' +
             '<div class="squares-grid">' +
-            currentSubjects
-              .map(
-                (subj, idx) =>
-                  '<button class="square-card" type="button" data-subj-idx="' +
-                  idx +
-                  '">' +
-                  '<div class="card-label">' +
-                  subj +
-                  "</div>" +
-                  "</button>"
-              )
-              .join("") +
-            "</div>";
+            currentSubjects.map((subj, idx) =>
+              '<button class="square-card" type="button" data-subj-idx="' + idx + '">' +
+              '<div class="card-label">' + subj + '</div>' +
+              '</button>'
+            ).join("") +
+            '</div>';
 
           appEl.querySelectorAll("[data-subj-idx]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -385,30 +405,56 @@
               render();
             });
           });
+
         } else if (state.step === "lessons") {
-          appEl.innerHTML =
-            '<h2 class="step-heading">الدروس والملخصات — ' +
-            state.subject +
-            "</h2>" +
-            '<div class="empty-box" id="lessons-container">' +
-            '<div class="empty-tag">قريباً</div>' +
-            '<div class="empty-title">لا توجد ملخصات مضافة حالياً</div>' +
-            '<p class="empty-desc">هذه الصفحة جاهزة لترتيب الدروس وإضافة الملخصات لاحقاً.</p>' +
-            "</div>";
+          const matched = LESSONS.filter(
+            (item) =>
+              item.gradeId === state.grade.id &&
+              item.semesterId === state.semester.id &&
+              item.subject === state.subject
+          );
+
+          if (matched.length === 0) {
+            appEl.innerHTML =
+              '<h2 class="step-heading">الدروس والملخصات — ' + state.subject + '</h2>' +
+              '<div class="empty-box">' +
+              '<div class="empty-tag">قريباً</div>' +
+              '<div class="empty-title">لا توجد ملخصات مضافة حالياً</div>' +
+              '<p class="empty-desc">هذه الصفحة جاهزة لترتيب الدروس وإضافة الملخصات لاحقاً.</p>' +
+              '</div>';
+          } else {
+            appEl.innerHTML =
+              '<h2 class="step-heading">الدروس والملخصات — ' + state.subject + '</h2>' +
+              '<div class="lessons-list">' +
+              matched.map((lesson) => {
+                const msg = encodeURIComponent(
+                  "مرحباً، أرغب في شراء ملخص: " + lesson.title +
+                  " (" + state.grade.label + " - " + state.semester.label + " - " + state.subject + ")" +
+                  " بسعر " + lesson.price
+                );
+                const btnHtml = lesson.isFree
+                  ? '<a href="' + lesson.fileUrl + '" target="_blank" class="btn-action btn-free">فتح الملخص (PDF)</a>'
+                  : '<a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg + '" target="_blank" class="btn-action btn-paid">طلب عبر واتساب</a>';
+
+                return (
+                  '<div class="lesson-card">' +
+                  '<div class="lesson-info">' +
+                  '<h3>' + lesson.title + '</h3>' +
+                  '<div class="lesson-price">السعر: ' + lesson.price + '</div>' +
+                  '</div>' +
+                  btnHtml +
+                  '</div>'
+                );
+              }).join("") +
+              '</div>';
+          }
         }
       }
 
       backBtn.addEventListener("click", () => {
-        if (state.step === "lessons") {
-          state.subject = null;
-          state.step = "subject";
-        } else if (state.step === "subject") {
-          state.semester = null;
-          state.step = "semester";
-        } else if (state.step === "semester") {
-          state.grade = null;
-          state.step = "grade";
-        }
+        if (state.step === "lessons") { state.subject = null; state.step = "subject"; }
+        else if (state.step === "subject") { state.semester = null; state.step = "semester"; }
+        else if (state.step === "semester") { state.grade = null; state.step = "grade"; }
         render();
       });
 
