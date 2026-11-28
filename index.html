@@ -31,8 +31,6 @@
       line-height: 1.5;
     }
 
-    .ad-banner { display: none; }
-
     .container {
       max-width: 1040px;
       margin: 0 auto;
@@ -152,7 +150,6 @@
       color: var(--text);
     }
 
-    /* تنسيق بطاقات الدروس */
     .lessons-list {
       display: grid;
       gap: 16px;
@@ -196,18 +193,9 @@
       display: inline-block;
     }
 
-    .btn-free {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
+    .btn-free { background: var(--primary); color: #ffffff; }
     .btn-free:hover { background: var(--primary-dark); }
-
-    .btn-paid {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
+    .btn-paid { background: #16a34a; color: #ffffff; }
     .btn-paid:hover { background: #15803d; }
 
     .empty-box {
@@ -237,8 +225,6 @@
   </style>
 </head>
 <body>
-  <div id="ad-banner" class="ad-banner" aria-hidden="true"></div>
-
   <div class="container">
     <header>
       <div class="badge">منهج سلطنة عمان</div>
@@ -256,37 +242,17 @@
 
   <script>
     (function () {
-      // 1. ضع رقم الواتساب الخاص بك هنا (مع رمز الدولة 968 بدون أصفار أو +)
       const WHATSAPP_NUMBER = "96890000000";
 
-      // 2. أضف ملخصاتك هنا (كل ملخص بين قوسين { ... } وتفصل بينها بفاصلة)
       const LESSONS = [
-        {
-  gradeId: 10,
-  semesterId: "sem-1",
-  subject: "الرياضيات",
-  title: "الوحدة الرابعة: الدوائر",
-  price: "مجاني",
-  isFree: true,
-  fileUrl: "Environmental Project - Plastic Pollution.pdf"
-}
-        {
-          gradeId: 10,                 // رقم الصف (من 1 إلى 12)
-          semesterId: "sem-1",         // "sem-1" للفصل الأول ، أو "sem-2" للفصل الثاني
-          subject: "الكيمياء",         // اسم المادة مطابق تماماً للقائمة
-          title: "الدرس الأول: الجدول الدوري", // عنوان الملخص
-          price: "مجاني",              // اكتب "مجاني" أو السعر مثل "0.500 ر.ع"
-          isFree: true,                // true للمجاني (يفتح PDF)، false للمدفوع (يفتح واتساب)
-          fileUrl: "lesson1.pdf"       // اسم ملف الـ PDF الذي رفعته في GitHub
-        },
         {
           gradeId: 10,
           semesterId: "sem-1",
-          subject: "الكيمياء",
-          title: "الدرس الثاني: الروابط الكيميائية",
-          price: "0.500 ر.ع",
-          isFree: false,
-          fileUrl: ""                  // اتركه فارغاً للمدفوع لحمايته
+          subject: "الرياضيات",
+          title: "الوحدة الرابعة: الدوائر",
+          price: "مجاني",
+          isFree: true,
+          fileUrl: "Environmental Project - Plastic Pollution.pdf"
         }
       ];
 
@@ -442,7 +408,7 @@
                   " بسعر " + lesson.price
                 );
                 const btnHtml = lesson.isFree
-                  ? '<a href="' + lesson.fileUrl + '" target="_blank" class="btn-action btn-free">فتح الملخص (PDF)</a>'
+                  ? '<a href="' + encodeURI(lesson.fileUrl) + '" target="_blank" class="btn-action btn-free">فتح الملخص (PDF)</a>'
                   : '<a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg + '" target="_blank" class="btn-action btn-paid">طلب عبر واتساب</a>';
 
                 return (
